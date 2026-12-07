@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Таблиця товарів — Здоров'я+</title>
+  <link id="favicon" rel="icon" href="images/favicon.svg" type="image/svg+xml" sizes="any" lang="uk" title="Іконка сайту">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="images/logo.svg" alt="Аптека Здоров'я+" width="220"></a>
+  <p>· Варіант 17</p>
+</header>
+<nav class="menu" aria-label="Головне меню">
+  <a href="index.html">Головна</a>
+  <a href="company.html">Про аптеку</a>
+  <a href="news.html">Новини</a>
+  <a href="lists.html">Списки</a>
+  <a href="products.html">Таблиця товарів</a>
+  <a href="form.html">Замовлення</a>
+</nav>
+<main>
+<section>
+  <h1>Товари аптеки</h1>
+  <p>Вид, марка, виробник, термін придатності, постачальник і ціна.</p>
+  <table id="goods" class="goods" title="Асортимент аптеки" lang="uk" dir="ltr" align="center" rules="all" cellspacing="0" summary="Каталог товарів аптеки">
+    <caption id="goods-caption" title="Таблиця товарів">Каталог товарів «Здоров'я+»</caption>
+    <colgroup id="goods-cols" title="Стовпці таблиці"><col><col><col><col><col><col><col></colgroup>
+    <thead>
+      <tr class="table-head" id="head-row" bgcolor="#dceee2">
+        <th rowspan="2" class="cell-head" style="width:7%" title="Номер">№</th>
+        <th rowspan="2" class="cell-head" title="Вид товару">Вид</th>
+        <th rowspan="2" class="cell-head" title="Марка">Марка</th>
+        <th colspan="2" class="cell-head" title="Відомості про товар">Відомості</th>
+        <th rowspan="2" class="cell-head" title="Постачальник">Постачальник</th>
+        <th rowspan="2" class="cell-head" title="Ціна">Ціна, грн</th>
+      </tr>
+      <tr class="table-head" bgcolor="#eaf3ed"><th>Виробник</th><th>Термін придатності</th></tr>
+    </thead>
+    <tbody title="Лікарські засоби" style="vertical-align:middle">
+      <tr id="row1" class="product-row" bgcolor="#ffffff"><td style="width:7%" dir="ltr" align="center">1</td><td rowspan="2" style="width:14%" dir="ltr" align="left">Ліки</td><td>Парацетамол</td><td>Фармак</td><td>12.2027</td><td>Мед-Сервіс</td><td>45</td></tr>
+      <tr id="row2" class="product-row" bgcolor="#f7faf8"><td dir="ltr" align="center">2</td><td>Ібупрофен</td><td>Дарниця</td><td>06.2027</td><td>ФармПостач</td><td>68</td></tr>
+    </tbody>
+    <tbody class="vitamins" lang="uk" dir="ltr" title="Вітаміни">
+      <tr id="row3" class="product-row" bgcolor="#ffffff"><td align="center">3</td><td rowspan="2">Вітаміни</td><td>Вітамін C</td><td>Київський Вітамінний Завод</td><td>03.2028</td><td>Віта-Трейд</td><td>90</td></tr>
+      <tr id="row4" class="product-row" bgcolor="#f7faf8"><td align="center">4</td><td>Мультивітамін</td><td>Queisser</td><td>11.2027</td><td>ФармПостач</td><td>160</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="6">Усього позицій у прикладі:</td><td>4</td></tr></tfoot>
+  </table>
+</section>
+</main>
+<footer>
+  <p><b>Аптека «Здоров'я+»</b> · м. Чернівці · +38-066-47-49</p>
+  <small> 2026. варіант 17.</small>
+</footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Форма замовлення — Здоров'я+</title>
+  <link id="favicon" rel="icon" href="images/favicon.svg" type="image/svg+xml" sizes="any" lang="uk" title="Іконка сайту">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="images/logo.svg" alt="Аптека Здоров'я+" width="220"></a>
+  <p>Варіант 17</p>
+</header>
+<nav class="menu" aria-label="Головне меню">
+  <a href="index.html">Головна</a>
+  <a href="company.html">Про аптеку</a>
+  <a href="news.html">Новини</a>
+  <a href="lists.html">Списки</a>
+  <a href="products.html">Таблиця товарів</a>
+  <a href="form.html">Замовлення</a>
+</nav>
+<main>
+<section>
+  <h1>Форма замовлення</h1>
+  <p>Заповніть форму. Дані перевіряються у браузері та не надсилаються на сервер.</p>
+  <form action="#" method="post" class="order-form" id="orderForm" novalidate onsubmit="return checkForm()">
+    <fieldset lang="uk" title="Контактні дані" style="margin-bottom:12px">
+      <legend title="Контактна інформація" lang="uk" style="font-weight:bold">Контактна інформація</legend>
+      <label id="name-label" for="client">Ім'я *</label><br>
+      <input id="client" name="client" type="text" maxlength="40" required><br>
+      <label for="email">Email *</label><br>
+      <input id="email" name="email" type="email" required><br>
+      <label for="phone">Телефон</label><br>
+      <input id="phone" name="phone" type="tel" placeholder="+380..."><br>
+    </fieldset>
+    <fieldset lang="uk" title="Дані замовлення" style="margin-bottom:12px">
+      <legend title="Замовлення" lang="uk" style="color:#24583d">Замовлення</legend>
+      <label for="product">Товар</label><br>
+      <select id="product" name="product">
+        <option dir="ltr" label="Парацетамол" value="Парацетамол" selected>Парацетамол</option>
+        <option dir="ltr" label="Вітамін C" value="Вітамін C">Вітамін C</option>
+        <option value="Бинт" disabled>Бинт (тимчасово недоступний)</option>
+      </select><br>
+      <label for="quantity">Кількість</label><br>
+      <input id="quantity" name="quantity" type="number" min="1" max="20" step="1" value="1"><br>
+      <label for="date">Дата отримання</label><br>
+      <input id="date" name="date" type="date"><br>
+      <label for="time">Час</label><br>
+      <input id="time" name="time" type="datetime-local"><br>
+      <label for="color">Колір упаковки</label><br>
+      <input id="color" name="color" type="color" value="#2f7250"><br>
+      <label for="range">Оцінка сервісу</label><br>
+      <input id="range" name="range" type="range" min="1" max="5" value="5"><br>
+      <label for="comment">Коментар</label><br>
+      <textarea id="comment" name="comment" rows="3" cols="32" maxlength="200" placeholder="Ваш коментар" required></textarea>
+    </fieldset>
+    <p><label for="agree">Погоджуюся з умовами *</label> <input id="agree" type="checkbox" required></p>
+    <p>Заповнення: <progress dir="ltr" value="70" max="100">70%</progress></p>
+    <p>Наявність товару: <meter min="0" max="10" high="8" optimum="10" value="7">7 з 10</meter></p>
+    <output id="result" name="result" class="result" form="orderForm" lang="uk">Результат з'явиться після перевірки.</output><br>
+    <button name="send" type="submit" formenctype="application/x-www-form-urlencoded" autofocus>Перевірити замовлення</button>
+    <input type="button" value="Довідка" onclick="document.getElementById('result').textContent='Заповніть обов’язкові поля.'">
+    <button type="reset">Очистити</button>
+    <keygen name="security" disabled title="Застарілий елемент прикладу"></keygen>
+  </form>
+  <details class="box" lang="uk" open><summary>Примітка</summary><p>Це навчальна форма. Реальне замовлення не створюється.</p></details>
+</section>
+<script>
+function checkForm() {
+  const form = document.getElementById('orderForm');
+  if (!form.checkValidity()) { form.reportValidity(); return false; }
+  document.getElementById('result').textContent = 'Дані введено правильно!';
+  return false;
+}
+</script>
+</main>
+<footer>
+  <p><b>Аптека «Здоров'я+»</b> · м. Чернівці · +38-066-47-49</p>
+  <small> 2026 варіант 17.</small>
+</footer>
+</body>
+</html>

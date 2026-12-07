@@ -1,0 +1,189 @@
+/* Лабораторні роботи 1–5, варіант 17 */
+* { box-sizing: border-box; }
+body { margin: 0; color: #26352c; background: #f4f7f4; font: 16px Tahoma, Arial, sans-serif; line-height: 1.5; }
+header { padding: 18px; text-align: center; color: white; background: #2f7250; }
+header img { max-width: 100%; vertical-align: middle; }
+header p { margin: 6px 0 0; }
+.menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px; background: white; }
+.menu a { padding: 7px 12px; color: #24583d; text-decoration: none; }
+.menu a:hover, .menu a:active { background: #eaf3ed; }
+main { width: min(950px, 94%); margin: 24px auto; }
+section, article { margin: 0 0 18px; padding: 20px; background: white; border: 1px solid #dce6df; }
+h1, h2 { color: #24583d; }
+h1 { margin-top: 0; }
+p:first-child::first-line { font-weight: 700; }
+a[href] { color: #24583d; }
+a[href^="mailto"] { text-decoration: underline; }
+main > section { max-width: 100%; }
+section p:lang(uk) { direction: ltr; unicode-bidi: embed; }
+li:first-child { font-weight: 700; }
+li:enabled { color: #26352c; }
+li:last-of-type { margin-bottom: 5px; }
+p:empty { display: none; }
+input:enabled { max-width: 100%; }
+input:focus { outline: 2px solid #9bc8a9; }
+.note::before { content: "• "; color: #2f7250; }
+.note { letter-spacing: .2px; }
+.goods { width: 100%; max-width: 100%; border-collapse: collapse; background: white; }
+.goods caption { padding: 10px; font-weight: 700; color: #24583d; }
+.goods th, .goods td { padding: 8px; border: 1px solid #8da997; text-align: left; }
+.goods th { background: #dceee2; }
+.goods tbody tr:nth-child(even) { background: #f7faf8; }
+.goods td:first-child { text-align: center; }
+.order-form input, .order-form select, .order-form textarea { margin: 5px 0 10px; padding: 7px; max-width: 100%; }
+.order-form button, .order-form input[type="button"] { margin: 6px 5px 6px 0; padding: 8px 13px; color: white; background: #2f7250; border: 0; cursor: pointer; }
+.order-form button:hover { background: #24583d; }
+fieldset { border: 1px solid #9bb7a4; }
+legend { padding: 0 6px; }
+.result { display: inline-block; margin: 8px 0; font-weight: 700; }
+footer { padding: 18px; text-align: center; color: white; background: #24583d; }
+footer p { margin: 0 0 4px; }
+footer small { color: #eaf3ed; }
+.nowrap { white-space: pre; }
+.bidi { unicode-bidi: embed; }
+.definitions dd { margin-bottom: 8px; }
+.dir { display: block; }
+@media (max-width: 600px) {
+  .menu { gap: 2px; }
+  .menu a { padding: 6px; }
+  main { width: 96%; }
+  section, article { padding: 14px; }
+  .goods { font-size: 13px; }
+  .goods th, .goods td { padding: 4px; }
+}
+/* Додаткові властивості з варіанта 17 */
+body { color: #26352c !important; margin-bottom: 2%; margin-right: 12px; padding-bottom: 8px; padding-top: 10px; padding-left: 12px; }
+section { border-style: outset; border-bottom-style: dashed; border-left-style: solid; border-right-width: thick; border-top-width: thin; border-bottom-width: 2px; border-color: #dce6df; }
+header { position: relative; z-index: auto; }
+.menu a { display: inline; }
+.goods { display: table; }
+main { position: static; max-height: none; min-height: 300px; line-height: 1.5; overflow: visible; visibility: visible; outline: 0; }
+article { float: none; clear: both; }
+h2 { vertical-align: baseline; }
+.note { background-color: #eaf3ed; background-image: none; background-attachment: scroll; background-position: top; }
+p { max-width: 100%; width: auto; }
+small { font-family: cursive; font-weight: 700; font-variant: small-caps; font-style: normal; font-stretch: condensed; }
+h1 { font-family: "Lucida Sans Unicode", Tahoma, sans-serif; font-weight: 900; text-shadow: 1px 1px 1px #dce6df; text-align: right; text-indent: 2%; letter-spacing: .5px; white-space: normal; }
+@media print { body { size: landscape; page-break-inside: avoid; orphans: 2; widows: 2; } }
+
+/* Приклади селекторів варіанта 17 */
+section > h2 { margin-top: 0; }
+article p { color: #26352c; }
+[title] { cursor: default; }
+[id^="cat"] { padding: 3px; }
+a:active { color: #a33; }
+p:lang(uk)::first-line { color: #24583d; }
+::selection { color: white; background: #2f7250; }
+main { overflow: visible; }
+.goods { visibility: visible; }
+
+/* Інші значення з переліку варіанта 17 */
+.demo-inline { display: inline; }
+.demo-column { display: table-column-group; }
+.demo-marker { display: marker; }
+.demo-hidden { display: none; visibility: hidden; }
+.demo-scroll { overflow: scroll; max-height: 120px; }
+.demo-clip { clip: rect(0, 100px, 100px, 0); }
+.demo-position { position: relative; z-index: auto; float: left; clear: both; }
+.demo-text { direction: ltr; unicode-bidi: normal; line-height: 150%; vertical-align: text-top; }
+.demo-border { border: 2px outset #2f7250; border-bottom-style: solid; border-left-style: dashed; }
+.demo-background { background: #eaf3ed url("images/favicon.svg") no-repeat top; }
+
+[class*="note"] { padding: 4px; }
+.demo-outline { outline: 1px solid #2f7250; outline-color: #2f7250; }
+.demo-size { min-height: 30px; max-height: none; vertical-align: super; }
+.demo-margins { margin-bottom: 10px; margin-right: 5%; }
+
+/* Охайне оформлення всіх сторінок */
+body {
+  margin: 0;
+  padding: 0;
+  background: #f3f7f4;
+  color: #26352c;
+  font: 16px/1.65 Tahoma, Arial, sans-serif;
+}
+header {
+  padding: 24px 16px 18px;
+  background: linear-gradient(135deg, #24583d, #3d8a61);
+  text-align: center;
+}
+header img { width: 230px; max-width: 80%; }
+header p { color: #eaf3ed; font-size: 14px; letter-spacing: .3px; }
+.menu {
+  position: relative;
+  padding: 12px 10px;
+  gap: 6px;
+  box-shadow: 0 2px 10px #183d2a12;
+}
+.menu a {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background .2s, color .2s;
+}
+.menu a:hover, .menu a:focus {
+  color: #173d29;
+  background: #e3f1e8;
+}
+main { width: min(940px, calc(100% - 32px)); margin: 30px auto; min-height: 300px; }
+section, article {
+  margin: 0 0 22px;
+  padding: 26px;
+  border: 1px solid #dce9df;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px #183d2a0b;
+}
+h1, h2, h3, h4 { color: #24583d; text-align: left; text-indent: 0; }
+h1 { margin: 0 0 18px; font-size: clamp(25px, 4vw, 32px); font-weight: 800; }
+h2 { margin: 24px 0 10px; font-size: 22px; }
+h3 { margin: 20px 0 8px; font-size: 19px; }
+h4 { margin: 16px 0 8px; font-size: 17px; }
+p { margin: 12px 0; max-width: 100%; }
+p:first-child::first-line { font-weight: inherit; }
+a { color: #246b46; }
+a:hover { color: #153d29; }
+article blockquote, blockquote {
+  margin: 18px 0;
+  padding: 14px 18px;
+  border-left: 4px solid #4b9568;
+  border-radius: 0 8px 8px 0;
+  background: #f0f7f2;
+  color: #355d43;
+}
+article hr { margin: 22px 0; border: 0; border-top: 2px solid #d8e8dc; }
+article address { margin: 12px 0; color: #52665a; }
+article .side-note { margin: 12px 0; padding: 10px 14px !important; border-radius: 8px; background: #f4f8f5; }
+article .side-note small { color: #52665a; font: 600 12px/1.5 Tahoma, Arial, sans-serif; }
+article .logo-small {
+  display: inline-block;
+  width: 190px;
+  height: auto;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #2f7250;
+}
+article ruby { display: inline-block; padding: 5px 9px; border-radius: 7px; background: #edf6f0; color: #24583d; }
+article ruby rt { font-size: 11px; color: #52745e; }
+article pre { overflow-x: auto; padding: 14px 16px; border-radius: 9px; background: #f2f6f3; color: #294b36; font: 14px/1.5 Consolas, monospace; }
+article code, article kbd, article samp { padding: 2px 5px; border-radius: 4px; background: #eef4ef; }
+.note { display: inline-block; padding: 7px 10px; border-radius: 7px; background: #edf6f0; }
+.goods { display: table; overflow: hidden; border: 1px solid #d7e5db; border-radius: 9px; }
+.goods th, .goods td { padding: 11px 10px; }
+.order-form input, .order-form select, .order-form textarea { width: min(100%, 420px); padding: 10px 11px; border: 1px solid #cbdacf; border-radius: 7px; font: inherit; }
+.order-form input[type="checkbox"], .order-form input[type="color"], .order-form input[type="range"] { width: auto; }
+.order-form button, .order-form input[type="button"] { padding: 10px 16px; border-radius: 7px; font: inherit; font-weight: 600; }
+fieldset { margin: 0 0 16px; padding: 16px; border: 1px solid #d5e3d9; border-radius: 10px; }
+legend { padding: 0 8px; color: #24583d; }
+footer { margin-top: 36px; padding: 22px 16px; background: #204d35; }
+footer p { font-size: 15px; }
+footer small { font: 13px Tahoma, Arial, sans-serif; }
+@media (max-width: 600px) {
+  main { width: calc(100% - 20px); margin: 16px auto; }
+  section, article { padding: 18px; border-radius: 10px; }
+  .menu a { padding: 8px 10px; font-size: 14px; }
+  h1 { font-size: 25px; }
+  .goods { font-size: 12px; }
+}
